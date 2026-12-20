@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:auto;background:#f6edd6;color:#242b28;font:15px Arial,sans-serif;--ink:#242b28;--paper:#f6edd6;--red:#cf492e}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");opacity:.22;mix-blend-mode:multiply}
 main{width:min(1120px,94%);margin:0 auto}header,footer,.row,.deck,.pair{display:flex;align-items:center;justify-content:space-between}header,footer,small,.label{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1.6px}header{padding:21px 0 13px;border-bottom:2px solid}button,select{font:bold 15px Arial;color:inherit;cursor:pointer;background:transparent;border:1.6px solid;border-radius:5px;padding:10px}button:hover,select:hover{background:#ffffff70}button:active{transform:translateY(2px)}header button{border:0;font:inherit;letter-spacing:inherit;padding:0;text-transform:uppercase}
 h1{text-align:center;font:bold clamp(34px,6.7vw,87px)/1 Georgia,serif;letter-spacing:-.055em;margin:19px 0 0px;position:relative;z-index:1;pointer-events:none}h1 i{font-size:.55em;vertical-align:middle}svg{display:block;width:100%;overflow:visible}.player{cursor:pointer}.player:hover .body{filter:drop-shadow(3px 1px #e6ac39)}.body,.arm,.head{transform-origin:0 0}.off{opacity:.42}
-.deck{border:2px solid;border-radius:9px;padding:13px 17px;gap:18px;background:#fff7e2;box-shadow:0 3px var(--ink);margin:0 0 23px}.pair{gap:12px}#play{background:var(--red);color:white;border-color:var(--ink);padding:14px 20px;min-width:145px;box-shadow:0 2px var(--ink)}input{accent-color:var(--ink);cursor:pointer;width:100%;min-width:0}#tempo{width:105px}#beats{display:flex;gap:7px}b.dot{border:1.5px solid;border-radius:50%;width:11px;height:11px}.lit{background:var(--red)}#chord{font:bold 26px Georgia;min-width:46px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}article{border-top:5px solid var(--color);padding:12px 4px}strong{font:bold 24px Georgia;letter-spacing:-1px}small{display:block;margin:4px 0 0;font-size:11px}article button{padding:6px;border-radius:50%;width:34px;height:34px}article button[aria-pressed=true]{color:var(--paper);background:var(--ink)}article select{width:100%;margin:12px 0}.vol{font:12px monospace;gap:6px}footer{margin:16px 0;padding:16px 0;border-top:1px solid;font-size:10px}dialog{border:2px solid;background:var(--paper);color:inherit;max-width:min(400px,90%);line-height:1.55;border-radius:9px;padding:25px}dialog::backdrop{background:#201c18aa}
+.deck{border:2px solid;border-radius:9px;padding:13px 17px;gap:18px;background:#fff7e2;box-shadow:0 3px var(--ink);margin:0 0 23px}.pair{gap:12px}#play{background:var(--red);color:white;border-color:var(--ink);padding:14px 20px;min-width:145px;box-shadow:0 2px var(--ink)}input{accent-color:var(--ink);cursor:pointer;width:100%;min-width:0}#tempo{width:105px}#beats{display:flex;gap:7px}b.dot{border:1.5px solid;border-radius:50%;width:11px;height:11px}.lit{background:var(--red)}#chord{font:bold 26px Georgia;min-width:46px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}article{border-top:5px solid var(--color);padding:12px 4px}strong{font:bold 24px Georgia;letter-spacing:-1px}small{display:block;margin:4px 0 0;font-size:11px}article button{padding:6px;border-radius:50%;width:34px;height:34px}article button[aria-pressed=true]{color:var(--paper);background:var(--ink)}article select{width:100%;margin:12px 0}.vol{font:12px monospace;gap:6px}footer{margin:16px 0;padding:16px 0;border-top:1px solid;font-size:10px}dialog{max-height:85vh;overflow:auto;border:2px solid;background:var(--paper);color:inherit;max-width:min(400px,90%);line-height:1.55;border-radius:9px;padding:25px}dialog::backdrop{background:#201c18aa}
 @media(max-width:850px){.deck{flex-wrap:wrap;gap:12px;justify-content:space-around}#beats,#chord{display:none}.grid{gap:6px}article{padding:9px 1px}strong{font-size:20px}select{font-size:13px;padding:8px 3px}}
 @media(max-width:680px){h1{margin-bottom:0;font-size:9vw}.grid{grid-template-columns:1fr 1fr;gap:12px}header,footer,.label{font-size:10px;letter-spacing:1px}.deck{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.deck>*{width:100%;min-width:0}#play{padding:12px 2px;min-width:0}#tempo{width:50%}.pair{gap:5px}article:last-child{grid-column:1/-1}article select{font-size:15px}#scene{margin:7px 0 10px}}
 </style>
@@ -14,6 +14,25 @@ h1{text-align:center;font:bold clamp(34px,6.7vw,87px)/1 Georgia,serif;letter-spa
 <select id=song aria-label="Song"><option>01　Borrowed Teeth</option><option>02　A Very Small Sea</option><option>03　Pigeon Theology</option></select>
 <label class=pair><input type=range id=tempo min=65 max=175 value=112><span class=label id=bpm>112 BPM</span></label>
 <button id=shuffle>⚄　Shuffle parts</button></div>
+<style>
+#studio{border-block:1px solid;padding:13px 0;margin:6px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#studio button,#studio select,#save{font:bold 14px Arial;padding:10px;border-radius:5px}
+#studio button[aria-pressed=true],#save{background:var(--ink);color:var(--paper)}
+#studio #record[aria-pressed=true]{background:var(--red)}
+#studio select{max-width:100%}#part{font: bold 13px monospace;flex:1}
+#clock{font: bold 14px monospace}#save{text-decoration:none}#save[hidden]{display:none}
+#tip{width:100%;font:13px Arial}#studio button:disabled{opacity:.55}
+@media(max-width:850px){#studio{gap:7px}#part{flex-basis:100%}#studio button,#studio select,#save{font-size:13px;padding:9px 6px}}
+</style>
+<section id="studio" aria-label="Autopilot and recorder">
+<button id="auto" aria-pressed="false">▷ Autopilot</button>
+<select id="mood" aria-label="Autopilot mood"><option>Sunday morning</option><option>Melancholic</option><option>Existential crisis</option><option>Festival</option><option>Unsupervised</option></select>
+<span id="part">Manual</span>
+<select id="length" aria-label="Recording length"><option value="10">10 sec</option><option value="30">30 sec</option><option value="60" selected>1 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
+<button id="record" aria-pressed="false">● Record</button>
+<span id="clock">0:00</span><a id="save" hidden>↓ WAV</a>
+<div id="tip" role="status">Autopilot plays continuously. Record captures the live mix for a stereo WAV download.</div>
+</section>
 <div class=grid id=mix></div><style>
 #voice{background:#fff7e2;border:2px solid;border-radius:8px;margin:6px 0 15px;padding:16px;box-shadow:0 3px var(--ink)}
 #voice[hidden]{display:none}
@@ -38,7 +57,7 @@ h1{text-align:center;font:bold clamp(34px,6.7vw,87px)/1 Georgia,serif;letter-spa
 <div id=readout aria-label="Syllables"></div>
 <p id=hint>Try a short English line. Use hyphens to split syllables and a slash for a rest. Jo loops the line in a synthetic voice.</p></form></section>
 <footer><span>Made by Swetlana AI</span><span>Basement sessions　/　Vol. 01</span></footer></main>
-<dialog id=help><strong>Conduct the Moths</strong><p>Start a jam, then click a musician to cycle through their parts. Use the menus to pick a specific part. Each player has a mute button and a volume slider.</p><p>Open Voice &amp; lyrics under Jo to sing a short line. Pronunciation is approximate. Delivery changes syllable speed for lyrics and note length for other modes. Try a hum over fingerpicking, then switch to a wail and bring in the brass.</p><p>Space starts or pauses. Keys 1–5 mute players from left to right. Switching songs starts a fresh bar.</p><button onclick="help.close()">Got it</button></dialog>
+<dialog id=help><strong>Conduct the Moths</strong><p>Start a jam, then click a musician to cycle through their parts. Use the menus to pick a specific part. Each player has a mute button and a volume slider.</p><p>Open Voice &amp; lyrics under Jo to sing a short line. Pronunciation is approximate. Delivery changes syllable speed for lyrics and note length for other modes. Try a hum over fingerpicking, then switch to a wail and bring in the brass.</p><p>Autopilot arranges 16 bars at a time and keeps going. Select a mood to change the next arrangement. Your tempo, volume, mutes and custom lyrics stay under your control.</p><p>Choose a duration and press Record. Stop early or let the timer finish, then click ↓ WAV to save the mix. No microphone is used.</p><p>Space starts or pauses. Keys 1–5 mute players from left to right. Switching songs starts a fresh bar.</p><button onclick="help.close()">Got it</button></dialog>
 <script>
 const $=id=>document.getElementById(id),ink='#242b28',paper='#f6edd6',gold='#e5a436',red='#d45438',blue='#538780',skin='#f5c295';
 let band=[['Eli','Guitar',red,'Strum','Fingerpick','Chop'],['Nell','Bass',blue,'Roots','Walk','Octaves'],['Jo','Vocals',gold,'La la la','Hum','Wail','Sing lyrics'],['Art','Drums','#75835a','Backbeat','Shuffle','Frenzy'],['Kit','Trumpet','#ab6447','Punctuate','Sustain','Fanfare']].map(([name,role,color,...parts],i)=>({name,role,color,parts,mode:0,mute:false,v:[.78,.74,.68,.78,.53][i]}))
@@ -154,7 +173,7 @@ if(i===2){
 b.set=m=>{sel.selectedIndex=b.mode=m;if(i===2){cursor=0;version++;$('readout').querySelector('.now')?.classList.remove('now');if(m===3)showVoice(true)}}
 sel.onchange=()=>b.set(sel.selectedIndex)
 players[i].onclick=()=>b.set((b.mode+1)%b.parts.length)
-b.update=()=>{if(b.bus)b.bus.gain.setTargetAtTime(b.mute?0:b.v,ctx.currentTime,.012);players[i].classList.toggle('off',b.mute||!b.v)}
+b.update=()=>{if(b.bus)b.bus.gain.setTargetAtTime(b.mute?0:b.v*(b.level??1),ctx.currentTime,.012);players[i].classList.toggle('off',b.mute||!b.v||b.level===0)}
 btn.onclick=b.toggle=()=>{b.mute=!b.mute;btn.setAttribute('aria-pressed',b.mute);b.update()}
 card.querySelector('input').oninput=e=>{b.v=e.target.value/100;b.update()}
 })
@@ -209,15 +228,119 @@ if(lyricIndex>=0&&revision===version){
  if(active.offsetTop-box.children[0].offsetTop<box.scrollTop||active.offsetTop-box.children[0].offsetTop>box.scrollTop+box.clientHeight-25)box.scrollTop=active.offsetTop-box.children[0].offsetTop
 }
 dots.forEach((p,k)=>p.classList.toggle('lit',k===j>>1));$('chord').textContent=({0:'C',4:'Em',5:'F',7:'G',9:'Am'})[r]
-players.forEach((p,i)=>{if(band[i].mute||!band[i].v)return
+players.forEach((p,i)=>{if(band[i].mute||!band[i].v||band[i].level===0)return
 let body=p.querySelector('.body'),arm=p.querySelector('.arm')
 if(j%2===0||hit[i])body.animate([{transform:'translateY(0)'},{transform:'translateY('+ (hit[i]?6:2)+'px) rotate('+(j%4<2?1:-1)+'deg)'},{transform:'translateY(0)'}],u*950)
 if(hit[i]&&arm)arm.animate([{transform:'rotate(0)'},{transform:'rotate('+(i===3?32:-25)+'deg)'},{transform:'rotate(0)'}],u*900)
 if(hit[i]&&i===2){$('mouth').setAttribute('ry',c===1?1:c===2?12:8);setTimeout(()=>$('mouth').setAttribute('ry',3),hit[i]*760)}
 })},Math.max(0,(t-ctx.currentTime)*1000))
 }
-function run(){if(!running)return;if(next<ctx.currentTime)next=ctx.currentTime+.015;while(next<ctx.currentTime+.105){let u=30/+$('tempo').value;tick(next,step++,u);next+=u}timer=setTimeout(run,24)}
+
+// Each row is a pool of playing styles for guitar, bass, vocals, drums and horn.
+const moods=[
+ ['110','001','101','010','001'],
+ ['1110','0001','110','100','110'],
+ ['120','102','102','012','120'],
+ ['002','212','020','202','202'],
+ ['012','012','012','012','012']]
+let automatic=false,barNo=0,waiting=false
+const pick=pool=>Number(pool[Math.floor(Math.random()*pool.length)])
+function conduct(){
+ const mood=$('mood').selectedIndex, n=barNo++%16, section=n<2?0:n<6?1:n<10?2:n<12?3:n<15?4:5
+ const loud=section===2||section===4, soft=section===0||section===3||section===5
+ const levels=[[1,.65,.42,.35,0],[1,.9,.95,.8,.32],[1,1,1,1,.95],[.8,.7,.9,.35,.15],[1,1,1,1,1],[.85,.62,.55,.3,.2]][section]
+ $('part').textContent=['Intro','Verse','Chorus','Bridge','Final chorus','Outro'][section]+' · '+(n+1)+'/16'
+ band.forEach((b,i)=>{
+   let m=pick(moods[mood][i])
+   if(mood!==4){
+     if(soft)m=[1,0,1,1,0][i]
+     if(loud&&mood!==1&&mood!==0)m=[pick('02'),pick('12'),2,2,2][i]
+     if(mood===2&&n>=8&&n<15)m=pick('122')
+     if(i===3&&[5,9,14].includes(n)&&mood!==1)m=2
+     if(i===4&&band[2].mode===2)m=0
+   }
+   if(!(i===2&&b.mode===3)&&m!==b.mode)b.set(m)
+   let level=levels[i]
+   if(mood===1&&i>=3)level*=.5
+   if(mood===3&&i===3)level=Math.max(.75,level)
+   if(i===2&&b.mode===3)level=1
+   b.level=level;b.update()
+ })
+}
+$('auto').onclick=()=>{
+ automatic=!automatic
+ $('auto').setAttribute('aria-pressed',automatic)
+ $('auto').textContent=automatic?'■ Autopilot on':'▷ Autopilot'
+ if(automatic){
+   barNo=0;waiting=true;$('part').textContent='Starting…'
+   if(!running)$('play').click()
+ }else{
+   $('part').textContent='Manual'
+   band.forEach(b=>{b.level=1;b.update()})
+ }
+}
+$('mood').onchange=()=>{if(automatic){barNo=0;$('part').textContent='Next bar…'}}
+function wav(chunks,frames,rate){
+ const h=new DataView(new ArrayBuffer(44))
+ function str(at,s){for(let i=0;i<s.length;i++)h.setUint8(at+i,s.charCodeAt(i))}
+ str(0,'RIFF');str(8,'WAVEfmt ');str(36,'data')
+ for(let [at,v] of [[4,36+frames*4],[16,16],[24,rate],[28,rate*4],[40,frames*4]])h.setUint32(at,v,true)
+ for(let [at,v] of [[20,1],[22,2],[32,4],[34,16]])h.setUint16(at,v,true)
+ return new Blob([h,...chunks],{type:'audio/wav'})
+}
+let take=null,fileURL=null
+function timecode(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function finish(){
+ const r=take;if(!r)return
+ take=null
+ master.disconnect(r.node);r.node.disconnect();r.node.onaudioprocess=null
+ $('record').textContent='● Record';$('record').setAttribute('aria-pressed',false)
+ $('length').disabled=false
+ if(!r.frames){$('tip').textContent='No audio captured yet. Try recording again.';return}
+ // Short edge fades prevent clicks at a cut through a sustained note.
+ let index=0,fade=Math.min(512,Math.floor(r.frames/2))
+ for(let a of r.chunks){
+   if(index<fade||index+a.length/2>r.frames-fade)for(let k=0;k<a.length;k+=2){
+     let pos=index+k/2,g=Math.min(1,pos/Math.max(1,fade),(r.frames-1-pos)/Math.max(1,fade))
+     a[k]*=g;a[k+1]*=g
+   }
+   index+=a.length/2
+ }
+ let blob=wav(r.chunks,r.frames,ctx.sampleRate)
+ if(fileURL)URL.revokeObjectURL(fileURL)
+ fileURL=URL.createObjectURL(blob)
+ let link=$('save');link.href=fileURL;link.download='The-Carpet-Moths-'+new Date().toISOString().replace(/[:.]/g,'-')+'.wav';link.hidden=false
+ $('clock').textContent=timecode(Math.round(r.frames/ctx.sampleRate))
+ $('tip').textContent='Take ready · '+(blob.size/1e6).toFixed(1)+' MB. Download before finishing another take or closing this page.'
+}
+$('record').onclick=()=>{
+ if(take){finish();return}
+ if(!ctx)init()
+ // Silent parallel tap. The speakers still receive the original master directly.
+ let node=ctx.createScriptProcessor(4096,2,2)
+ const r=take={node,chunks:[],frames:0,max:ctx.sampleRate*Number($('length').value)}
+ node.onaudioprocess=e=>{
+   if(take!==r)return
+   const l=e.inputBuffer.getChannelData(0),right=e.inputBuffer.getChannelData(1)
+   const size=Math.min(l.length,r.max-r.frames),a=new Int16Array(size*2)
+   for(let j=0;j<size;j++){
+     a[2*j]=Math.round(32767*Math.max(-1,Math.min(1,l[j])))
+     a[2*j+1]=Math.round(32767*Math.max(-1,Math.min(1,right[j])))
+   }
+   r.chunks.push(a);r.frames+=size
+   $('clock').textContent=timecode(r.frames/ctx.sampleRate)
+   if(r.frames>=r.max)finish()
+ }
+ master.connect(node);node.connect(ctx.destination)
+ $('length').disabled=true;$('clock').textContent='0:00'
+ $('record').textContent='■ Stop';$('record').setAttribute('aria-pressed',true)
+ $('save').hidden=true
+ $('tip').textContent='Recording the band · Keep this tab open and active. Pause also pauses the recording.'
+ if(!running)$('play').click()
+}
+
+function run(){if(!running)return;if(next<ctx.currentTime)next=ctx.currentTime+.015;while(next<ctx.currentTime+.105){let u=30/+$('tempo').value;if(automatic&&(step%8===0||waiting)){conduct();waiting=false}tick(next,step++,u);next+=u}timer=setTimeout(run,24)}
 $('play').onclick=()=>{if(!ctx)init();running=!running;$('play').textContent=running?'Ⅱ　Pause':'▶　Resume';if(running){ctx.resume();if(!next)next=ctx.currentTime+.06;run()}else{clearTimeout(timer);ctx.suspend();epoch++}}
-$('song').onchange=()=>{step=0;cursor=0;$('chord').textContent=['C','Am','F'][$('song').selectedIndex]}
+$('song').onchange=()=>{step=0;barNo=0;cursor=0;$('chord').textContent=['C','Am','F'][$('song').selectedIndex]}
 document.onkeydown=e=>{if(e.key==='Escape'&&!$('help').open)showVoice(false);if(e.repeat||$('help').open||e.target.matches('select,input'))return;if(e.code==='Space'){e.preventDefault();$('play').click()}else if(/^[1-5]$/.test(e.key))band[e.key-1].toggle()}
 </script></html>
